@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/profile-photo.jpg?v=3" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dedicated Registered Nurse with 5+ years in ICU/HDU, infectious disease, mechanical ventilation, and emergency response in humanitarian and hospital settings.">
+    <meta property="og:title" content="Md. Firoz Hasan - Professional Registered Nurse">
+    <meta property="og:description" content="ICU/HDU, infectious disease management, mechanical ventilation, and emergency response experience in humanitarian and hospital contexts.">
+    <meta property="og:image" content="assets/profile-photo.jpg?v=3">
+    <title>Md. Firoz Hasan - Professional Registered Nurse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #locationMap {
+            height: 300px; /* Adjust the height as needed */
+            width: 80%; /* Adjust the width as needed */
+            max-width: 600px; /* Set a maximum width */
+            margin: 0 auto; /* Center the map */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul>
+            <li><a href="#objective">Objective</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- Header Section -->
+    <header class="header" data-aos="fade-down" style="padding-top: 6rem;"> <!-- Added padding-top to resolve the overlap issue -->
+        <div class="profile-container">
+            <!-- Profile Picture -->
+            <img src="assets/profile-photo.jpg?v=3" alt="Md. Firoz Hasan" class="profile-picture" />
+            
+            <!-- Personal Info -->
+            <div class="profile-info">
+                <h1>MD. FIROZ HASAN</h1>
+                <p class="professional-title">Professional Registered Nurse</p>
+                <p><i class="fas fa-user-nurse"></i> BNMC RN: 29426</p>
+                <p><i class="fas fa-map-marker-alt"></i> Teknaf, Cox’s Bazar, Bangladesh</p>
+                <p><i class="fas fa-phone"></i> +880 1608 753028</p>
+                <p><i class="fas fa-envelope"></i> nurse.firozhasan@gmail.com</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Objective Section -->
+    <section id="objective" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-bullseye"></i> Professional Summary</h2>
+        <p>Dedicated Registered Nurse with over five years of hands-on experience in critical care (ICU/HDU), infectious disease management, mechanical ventilation, and emergency response in humanitarian and hospital settings. Seeking to contribute clinical expertise and evidence-based nursing practice with Terre des hommes in humanitarian healthcare programs.</p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+
+        <div class="experience">
+            <h3>International Centre for Diarrhoeal Disease Research, Bangladesh (icddr,b)</h3>
+            <p><strong>Staff Nurse – Infectious Disease & Critical Care Unit</strong></p>
+            <p><em>Teknaf, Cox’s Bazar | November 2021 – Present</em></p>
+            <ul style="color: white;">
+                <li>Manage critically ill patients in infectious disease and intensive care units.</li>
+                <li>Operate and adjust mechanical ventilators, infusion pumps, syringe pumps, and cardiac monitors.</li>
+                <li>Monitor vital signs, symptoms, and changes; report promptly to physicians.</li>
+                <li>Maintain strict IPC standards following WHO and icddr,b guidelines.</li>
+                <li>Accurately document patient care, procedures, and emergency events.</li>
+            </ul>
+        </div>
+
+        <div class="experience">
+            <h3>Anwer Khan Modern Medical College & Hospital</h3>
+            <p><strong>Senior Staff Nurse – ICU & Infectious Disease Ward</strong></p>
+            <p><em>Dhaka | February 2020 – November 2021</em></p>
+            <ul style="color: white;">
+                <li>Provided critical care nursing in ICU and infectious disease isolation wards.</li>
+                <li>Assisted with intubation, extubation, and central venous line insertion.</li>
+                <li>Operated ventilators, defibrillators, and advanced monitoring equipment.</li>
+                <li>Administered inotropes, IV medications, and infusion therapy.</li>
+                <li>Delivered psychological and emotional support to patients and families.</li>
+            </ul>
+        </div>
+
+        <div class="experience">
+            <h3>Centre for Injury Prevention and Research, Bangladesh (CIPRB)</h3>
+            <p><strong>MLOP (Nurse)</strong></p>
+            <p><em>December 2019 – January 2020</em></p>
+            <ul style="color: white;">
+                <li>Assisted in emergency and trauma cases.</li>
+                <li>Responded to cardiac arrest and other life-threatening situations.</li>
+                <li>Monitored vital signs and supported physicians during procedures.</li>
+                <li>Maintained accurate patient documentation and charting.</li>
+            </ul>
+        </div>
+
+        <button class="read-more-btn" onclick="toggleExperience()">Show More</button>
+        <script>
+            function toggleExperience() {
+            const experiences = document.querySelectorAll('.experience');
+            const button = document.querySelector('.read-more-btn');
+            experiences.forEach((experience, index) => {
+                if (index >= 2) {
+                experience.style.display = experience.style.display === 'none' ? 'block' : 'none';
+                }
+            });
+            button.textContent = button.textContent === 'Show More' ? 'Show Less' : 'Show More';
+            }
+
+            // Initially hide experiences beyond the first two
+            document.addEventListener('DOMContentLoaded', () => {
+            const experiences = document.querySelectorAll('.experience');
+            experiences.forEach((experience, index) => {
+                if (index >= 2) {
+                experience.style.display = 'none';
+                }
+            });
+            });
+        </script>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+        <ul>
+            <li><strong>BSc in Nursing (Post Basic)</strong> – University of Dhaka | 2024</li>
+            <li><strong>Diploma in Nursing Science & Midwifery</strong> – Anwar Khan Modern Nursing College | 2020</li>
+            <li><strong>Higher Secondary Certificate (HSC)</strong> – Chuadanga Technical School & College</li>
+            <li><strong>Secondary School Certificate (SSC)</strong> – Aliarpur Aziz High School</li>
+        </ul>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-tools"></i> Clinical Skills</h2>
+        <ul style="color: white;">
+            <li>Critical & intensive care management</li>
+            <li>Mechanical ventilator management</li>
+            <li>Intubation / extubation assistance</li>
+            <li>Emergency response & triage</li>
+            <li>Wound care & dressing</li>
+            <li>Inventory & supply reporting</li>
+            <li>Maternal & newborn care assistance</li>
+        </ul>
+    </section>
+
+    <section id="it-skills" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-computer"></i> IT & Other Skills</h2>
+        <ul style="color: white;">
+            <li>Microsoft Office Suite</li>
+            <li>Adobe Photoshop</li>
+        </ul>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-certificate"></i> Professional Training & Certifications</h2>
+        <ul style="color: white;">
+            <li>Mental Health and Psychosocial Support (MHPSS) – IOM UN Migration</li>
+            <li>Infection Prevention and Control (IPC) – WHO & icddr,b</li>
+            <li>Code of Conduct Training – icddr,b</li>
+        </ul>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-language"></i> Languages</h2>
+        <div class="languages-container">
+            <div class="language-card">
+                <div class="language-icon">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <h3>Bangla</h3>
+                <div class="language-skills">
+                    <span class="skill-badge"><i class="fas fa-book-open"></i> Read</span>
+                    <span class="skill-badge"><i class="fas fa-pen"></i> Write</span>
+                    <span class="skill-badge"><i class="fas fa-comments"></i> Speak</span>
+                </div>
+            </div>
+            <div class="language-card">
+                <div class="language-icon">
+                    <i class="fas fa-flag-usa"></i>
+                </div>
+                <h3>English</h3>
+                <div class="language-skills">
+                    <span class="skill-badge"><i class="fas fa-book-open"></i> Read</span>
+                    <span class="skill-badge"><i class="fas fa-pen"></i> Write</span>
+                    <span class="skill-badge"><i class="fas fa-comments"></i> Speak</span>
+                </div>
+            </div>
+            <div class="language-card">
+                <div class="language-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Chattogram</h3>
+                <div class="language-skills">
+                    <span class="skill-badge"><i class="fas fa-comments"></i> Conversational</span>
+                </div>
+            </div>
+            <div class="language-card">
+                <div class="language-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Rohingya</h3>
+                <div class="language-skills">
+                    <span class="skill-badge"><i class="fas fa-comments"></i> Conversational</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" data-aos="fade-up">
+        <h2><i class="fas fa-envelope"></i> Contact</h2>
+        <div id="locationMap"></div>
+    </section>
+
+
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script> <!-- Include Leaflet.js for map functionality -->
+    <script>
+        AOS.init(); // Initialize AOS animations
+
+        // Map Initialization
+        function initMap() {
+            const mapContainer = document.getElementById('locationMap');
+            if (mapContainer) {
+                const map = L.map(mapContainer).setView([20.8637, 92.2960], 13);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                L.marker([20.8637, 92.2960]).addTo(map)
+                    .bindPopup('Current Location: Teknaf, Cox’s Bazar');
+            }
+        }
+
+        // Initialize when DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            const profileImg = document.querySelector('.profile-picture');
+            const candidates = [
+                'assets/profile-photo.jpg?v=3',
+                'assets/profile-photo.jpeg?v=3',
+                'assets/profile-photo.png?v=3',
+                'assets/profile-photo.webp?v=3'
+            ];
+            const tryLoad = (i) => {
+                if (!profileImg || i >= candidates.length) return;
+                const test = new Image();
+                test.onload = () => { profileImg.src = candidates[i]; };
+                test.onerror = () => { tryLoad(i + 1); };
+                test.src = candidates[i];
+            };
+            tryLoad(0);
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.menu-icon')?.addEventListener('click', () => {
+            document.querySelector('.navbar ul')?.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
